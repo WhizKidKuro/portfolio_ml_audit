@@ -137,16 +137,20 @@ The primary allocation framework uses:
 
 Conceptually, the portfolio allocation problem can be expressed as:
 
+
 $$
-\max_{\mathbf{w}_t}
-\left[
-\mathbf{w}_t^\top \boldsymbol{\mu}_t
--
-\lambda \mathbf{w}_t^\top \boldsymbol{\Sigma}_t \mathbf{w}_t
--
-\gamma \|\mathbf{w}_t-\mathbf{w}_{t-1}\|_1
-\right]
+\begin{aligned}
+\max_{\mathbf{w}_t}\quad
+& \mathbf{w}_t^\top \boldsymbol{\mu}_t
+- \lambda \mathbf{w}_t^\top \boldsymbol{\Sigma}_t \mathbf{w}_t
+- \gamma \left\| \mathbf{w}_t - \mathbf{w}_{t-1} \right\|_1 \\
+\text{subject to}\quad
+& \sum_{i=1}^{N} w_{i,t} = 1, \\
+& 0 \leq w_{i,t} \leq 0.10,
+\quad i = 1,\ldots,N.
+\end{aligned}
 $$
+
 
 Subject to:
 
