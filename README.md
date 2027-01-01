@@ -135,32 +135,28 @@ The primary allocation framework uses:
 - Turnover regularization.
 - Transaction costs of 25 basis points per rupee traded.
 
+
 Conceptually, the portfolio allocation problem can be expressed as:
 
-
 $$
-\begin{aligned}
-\max_{\mathbf{w}_t}\quad
-& \mathbf{w}_t^\top \boldsymbol{\mu}_t
-- \lambda \mathbf{w}_t^\top \boldsymbol{\Sigma}_t \mathbf{w}_t
-- \gamma \left\| \mathbf{w}_t - \mathbf{w}_{t-1} \right\|_1 \\
-\text{subject to}\quad
-& \sum_{i=1}^{N} w_{i,t} = 1, \\
-& 0 \leq w_{i,t} \leq 0.10,
-\quad i = 1,\ldots,N.
-\end{aligned}
+\max_{\mathbf{w}_t}
+\left[
+\mathbf{w}_t^\top \boldsymbol{\mu}_t
+-\lambda \mathbf{w}_t^\top \boldsymbol{\Sigma}_t \mathbf{w}_t
+-\gamma \left\|\mathbf{w}_t-\mathbf{w}_{t-1}\right\|_1
+\right]
 $$
 
-
-Subject to:
+**Subject to:**
 
 $$
-\sum_{i=1}^{N}w_{i,t}=1
+\sum_{i=1}^{N} w_{i,t}=1
 $$
 
 $$
-0\leq w_{i,t}\leq 0.10
+0\leq w_{i,t}\leq 0.10,\qquad i=1,\ldots,N
 $$
+
 
 where:
 
@@ -218,15 +214,26 @@ Sharpe ratios in this study are calculated in excess of the NIFTY 1D Rate Index.
 
 Measures the largest peak-to-trough decline in portfolio value.
 
+
 ### Information Coefficient
 
 The information coefficient (IC) measures the rank correlation between predicted and subsequently realized stock returns.
 
 $$
-IC_t =
-\operatorname{Spearman}
-(\hat{\mathbf{r}}_t,\mathbf{r}_t)
+IC_t = \rho_S(\hat{\mathbf{r}}_t,\mathbf{r}_t)
 $$
+
+
+
+**where:**
+
+- $IC_t$ is the information coefficient at time $t$.
+- $\hat{\mathbf{r}}_t$ represents predicted stock returns.
+- $\mathbf{r}_t$ represents subsequently realized stock returns.
+- $\rho_S$ denotes Spearman's rank correlation coefficient.
+
+
+
 
 A higher positive IC indicates stronger cross-sectional ranking ability.
 
