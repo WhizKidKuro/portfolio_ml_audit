@@ -1,0 +1,13 @@
+{
+ "spa_p_vs_equal_weight":0.5498,
+ "spa_p_vs_min_variance":0.254,
+ "trials":88,
+ "best_config":"ridge \/ cov_sample \/ mv_turnover \/ 0.1",
+ "best_sharpe":0.4234704204,
+ "best_deflated_prob":0.7278487064,
+ "accuracy_rank_corr":0.3214285714,
+ "months":105,
+ "first":"2018-01-01",
+ "last":"2026-10-01",
+ "placebo_runs":1000
+}
